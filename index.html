@@ -357,7 +357,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     <h1 class="glitch" data-t="Priyanshu Sarkar">Priyanshu <span class="l2">Sarkar</span></h1>
     <p class="lede">I design, build and test hardware: mobile robot frames, force-feedback sim rigs, solar-car battery protection and composite structures. The models floating on this page are my own SolidWorks parts, exported and rendered live.</p>
     <div class="stats">
-      <div><b>9</b><span>Projects</span></div>
+      <div><b>11</b><span>Projects</span></div>
       <div><b>±10%</b><span>Fuse model error</span></div>
       <div><b>15 N·m</b><span>Wheel feedback</span></div>
     </div>
@@ -366,7 +366,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
       <button class="btn" type="button" data-copy="em">Copy email</button>
       <span id="em" class="label" style="align-self:center">p3sarkar@uwaterloo.ca</span>
     </div>
-    <span id="count" hidden>9 projects</span>
+    <span id="count" hidden>11 projects</span>
   </div>
   <div class="slot slot-hero" data-model="cart" data-rx="0.32" data-ry="-0.7" data-scale="1.0" data-spin="0.18">
     <div class="hud"></div>
@@ -437,10 +437,13 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
       <p class="sub">Table-mounted workcell frame for two UFACTORY 850 arms working side by side.</p>
       <span class="status">In development</span>
     </div>
-    <div class="figs"><div class="pending">CAD renders coming soon</div></div>
+    <div class="figs">
+      <figure class="f-cart contain"><button type="button"><img src="img/frame_joint.jpg" alt="Section through a frame joint: a cross member is pulled against the inner face of an 80 by 40 rail by an M8 screw in the rail's side slot, tightened with a hex key through a small access hole"></button><figcaption>Joint detail: cross member fixed to a rail</figcaption></figure>
+    </div>
     <div class="prose">
       <ul>
         <li>Frame designed in SolidWorks around Misumi 40×40 aluminum extrusion with drilled tube members.</li>
+        <li>Cross members fix to the rails through the rail's side slot, so no bolt has to pass through the rail.</li>
         <li>Both arms mount to the frame, and the frame mounts to the table, so the arms keep a fixed, known spacing.</li>
         <li>Working on a quick-release arm mount, so an arm can come off without unbolting a clamp.</li>
       </ul>
@@ -456,7 +459,65 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
   </aside>
 </article>
 
-<!-- 03 Sim wheel -->
+<!-- 03 Door winch -->
+<article class="sheet" data-cat="robotics mech" id="winch">
+  <div class="sheet-main">
+    <div>
+      <h3>Opentrons Door Winch</h3>
+      <p class="sub">Stepper-driven rope winch that opens the door of an Opentrons Flex liquid-handling robot automatically.</p>
+    </div>
+    <div class="figs">
+      <figure class="f-cart contain"><button type="button"><img src="img/winch_cad.jpg" alt="Winch assembly: stepper motor behind an aluminum angle, a two-track rope spool, a pulley stack and a printed front plate, on a ribbed printed base plate"></button><figcaption>Winch assembly on its printed base plate</figcaption></figure>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Two-track printed spool winds two ropes that lift the door evenly; each rope can be adjusted on its own to level the door.</li>
+        <li>The spool runs on its own bearing and axle, so the rope load doesn't hang off the motor shaft.</li>
+        <li>Sized the drive from the peak torque at the start of opening, with friction allowance, and checked margin for two motor options across door heights and spool fill.</li>
+        <li>Iterated from a first OpenSCAD concept to a second design with a pulley guard, electronics enclosure and printed base plate.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="sheet-side">
+    <div><span class="label">Sheet</span><div class="sheet-no">03</div></div>
+    <div><span class="label">Discipline</span><div>Lab automation · Mechanisms</div></div>
+    <div><span class="label">Key figures</span>
+      <table class="spec"><tr><td>Motor options</td><td>2 (geared + NEMA 23)</td></tr><tr><td>Peak spool torque</td><td>0.4–1.4 N·m</td></tr><tr><td>Ropes</td><td>2, independently levelled</td></tr></table>
+      <div class="tags"><span>OpenSCAD</span><span>Torque sizing</span><span>3D printing</span></div>
+    </div>
+  </aside>
+</article>
+
+<!-- 04 Wheelable barrier -->
+<article class="sheet" data-cat="robotics mech" id="barrier">
+  <div class="sheet-main">
+    <div>
+      <h3>Wheelable Safety Barrier</h3>
+      <p class="sub">Movable safety wall that rolls into place, then sits firmly on its levelling feet.</p>
+    </div>
+    <div class="figs">
+      <figure class="f-cart contain"><button type="button"><img src="img/barrier_iso.jpg" alt="Isometric render of a movable safety wall: black T-slot aluminum frame, dark lower panel, clear upper panel, floor rails with gussets and four casters"></button><figcaption>Rev 5 assembly, SolidWorks</figcaption></figure>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Frame from 1.5&quot; T-slot aluminum with an HDPE lower panel and a clear polycarbonate upper panel captured in the slots.</li>
+        <li>Levelling casters let it roll into position, then sit firmly on the floor; counterweight ballast keeps the centre of gravity low.</li>
+        <li>Ran a tip-over and frame stress study comparing ballast options.</li>
+        <li>Took it through five revisions, adding light-curtain mounts and moving to off-the-shelf brackets and casters.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="sheet-side">
+    <div><span class="label">Sheet</span><div class="sheet-no">04</div></div>
+    <div><span class="label">Discipline</span><div>Structures · Safety</div></div>
+    <div><span class="label">Key figures</span>
+      <table class="spec"><tr><td>Size</td><td>48 × 72 in</td></tr><tr><td>Footprint depth</td><td>31.5 in</td></tr><tr><td>Revisions</td><td>5</td></tr></table>
+      <div class="tags"><span>SolidWorks</span><span>T-slot framing</span><span>Tip-over analysis</span><span>FEA</span></div>
+    </div>
+  </aside>
+</article>
+
+<!-- 05 Sim wheel -->
 <article class="sheet" data-cat="mech" id="wheel">
   <div class="sheet-main">
     <div>
@@ -489,7 +550,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     </div>
   </div>
   <aside class="sheet-side">
-    <div><span class="label">Sheet</span><div class="sheet-no">03</div></div>
+    <div><span class="label">Sheet</span><div class="sheet-no">05</div></div>
     <div><span class="label">Dates</span><div class="mono">05/25 – ongoing</div></div>
     <div><span class="label">Key figures</span>
       <table class="spec"><tr><td>Parts budget</td><td>&lt; $300 CAD</td></tr><tr><td>Force feedback</td><td>5–15 N·m</td></tr><tr><td>Motor power</td><td>500 W</td></tr><tr><td>Motor temp</td><td>80–120 °C</td></tr><tr><td>Grip core</td><td>3/8&quot; Al</td></tr><tr><td>Load per M5 hole</td><td>150 N</td></tr><tr><td>Ergonomic testers</td><td>20</td></tr></table>
@@ -498,7 +559,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
   </aside>
 </article>
 
-<!-- 04 Fuse -->
+<!-- 06 Fuse -->
 <article class="sheet" data-cat="battery" id="fuse">
   <div class="sheet-main">
     <div>
@@ -526,7 +587,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     </div>
   </div>
   <aside class="sheet-side">
-    <div><span class="label">Sheet</span><div class="sheet-no">04</div></div>
+    <div><span class="label">Sheet</span><div class="sheet-no">06</div></div>
     <div><span class="label">Team</span><div>Midnight Sun Solar Car · Battery</div></div>
     <div><span class="label">Blow-time spec</span>
       <table class="spec"><tr><td>80 A</td><td>0.5–1.0 s</td></tr><tr><td>60 A</td><td>5–15 s</td></tr><tr><td>40 A</td><td>30–300 s</td></tr><tr><td>Continuous</td><td>45 A</td></tr><tr><td>Max temp</td><td>&lt; 80 °C</td></tr><tr><td>Model error</td><td>±10%</td></tr></table>
@@ -535,7 +596,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
   </aside>
 </article>
 
-<!-- 05 Module -->
+<!-- 07 Module -->
 <article class="sheet" data-cat="battery mech" id="module">
   <div class="sheet-main">
     <div>
@@ -556,7 +617,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     </ul></div>
   </div>
   <aside class="sheet-side">
-    <div><span class="label">Sheet</span><div class="sheet-no">05</div></div>
+    <div><span class="label">Sheet</span><div class="sheet-no">07</div></div>
     <div><span class="label">Team</span><div>Midnight Sun Solar Car</div></div>
     <div><span class="label">Key figures</span>
       <table class="spec"><tr><td>Cell</td><td>21700 Li-ion</td></tr><tr><td>Config</td><td>1s9p</td></tr><tr><td>Mount load case</td><td>5 g</td></tr></table>
@@ -565,7 +626,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
   </aside>
 </article>
 
-<!-- 06 Wind tunnel -->
+<!-- 08 Wind tunnel -->
 <article class="sheet" data-cat="battery composites" id="tunnel">
   <div class="sheet-main">
     <div>
@@ -586,13 +647,13 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     </ul></div>
   </div>
   <aside class="sheet-side">
-    <div><span class="label">Sheet</span><div class="sheet-no">06</div></div>
+    <div><span class="label">Sheet</span><div class="sheet-no">08</div></div>
     <div><span class="label">Team</span><div>Midnight Sun Solar Car</div></div>
     <div><span class="label">Tools</span><div class="tags"><span>SolidWorks</span><span>SimScale CFD</span><span>Arduino</span></div></div>
   </aside>
 </article>
 
-<!-- 07 Seat -->
+<!-- 09 Seat -->
 <article class="sheet" data-cat="composites mech" id="seat">
   <div class="sheet-main">
     <div>
@@ -611,13 +672,13 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     </ul></div>
   </div>
   <aside class="sheet-side">
-    <div><span class="label">Sheet</span><div class="sheet-no">07</div></div>
+    <div><span class="label">Sheet</span><div class="sheet-no">09</div></div>
     <div><span class="label">Team</span><div>Midnight Sun Solar Car</div></div>
     <div><span class="label">Tools</span><div class="tags"><span>Surface modelling</span><span>Mold design</span><span>Wet layup</span><span>DFM</span></div></div>
   </aside>
 </article>
 
-<!-- 08 DIC -->
+<!-- 10 DIC -->
 <article class="sheet" data-cat="composites" id="dic">
   <div class="sheet-main">
     <div>
@@ -637,13 +698,13 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     </ul></div>
   </div>
   <aside class="sheet-side">
-    <div><span class="label">Sheet</span><div class="sheet-no">08</div></div>
+    <div><span class="label">Sheet</span><div class="sheet-no">10</div></div>
     <div><span class="label">Group</span><div>Composites Research Group, UW</div></div>
     <div><span class="label">Dates</span><div class="mono">01/26 – present</div><div class="tags"><span>MATLAB</span><span>Ncorr DIC</span><span>Tensile testing</span><span>CT analysis</span></div></div>
   </aside>
 </article>
 
-<!-- 09 Roomba -->
+<!-- 11 Roomba -->
 <article class="sheet" data-cat="robotics" id="roomba">
   <div class="sheet-main">
     <div>
@@ -657,7 +718,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     </ul></div>
   </div>
   <aside class="sheet-side">
-    <div><span class="label">Sheet</span><div class="sheet-no">09</div></div>
+    <div><span class="label">Sheet</span><div class="sheet-no">11</div></div>
     <div><span class="label">Dates</span><div class="mono">05/24 – 08/24</div></div>
     <div><span class="label">Tools</span><div class="tags"><span>Raspberry Pi</span><span>Python</span><span>Web app</span></div></div>
   </aside>
