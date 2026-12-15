@@ -515,7 +515,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
       <figure class="f-md"><button type="button"><img src="img/f-003-005.jpg" alt="MS16 solar car on track"></button><figcaption>MS16 on track</figcaption></figure>
     </div>
     <div class="prose">
-      <p>The pack is 5.25&nbsp;kWh, built from 1s9p modules. Each cell gets its own fuse, so a single shorted cell drops out without taking the module with it. Fuses are 0.005&quot; pure nickel (200/201), with the neck sized through a design of experiments.</p>
+      <p>The pack is 5.25&nbsp;kWh, built from 1s9p modules. Each cell gets its own fuse, so a single shorted cell drops out without taking the module with it. Fuses are 0.02&quot; pure nickel (200/201), with the neck sized through a design of experiments.</p>
       <p>I modelled blow time with a first-order heat balance. For a short circuit, conduction and convection are negligible, so the adiabatic form gives the melting I²t:</p>
       <div class="eq">I²R₀(1+α(T−T₀)) − kA/L·(T−T_bus) − hA_s(T−T_amb) = m·c_p·dT/dt<br>∫I²dt = (D·c_p / ρ₀α) · ln(1+α(T_melt−T₀)) · A²</div>
       <ul>
@@ -551,7 +551,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     <div class="prose"><ul>
       <li>Designed the base module and the string layout that links modules in series.</li>
       <li>Cell holders printed in PC-FR for fire resistance; the brace is a carbon-fiber sandwich panel.</li>
-      <li>Also designed the battery box mount to take 5&nbsp;g acceleration loads, checked with SolidWorks FEA against FSAE crash standards.</li>
+      <li>Also designed the battery box mount to take 5&nbsp;g acceleration loads, checked with SolidWorks FEA against Formula Sun Grand Prix (FSGP) structural requirements.</li>
       <li>Wrote a Python test rig (PyVISA) that drives a DMM and electronic load to measure cell capacity and internal resistance, which cut the cell scrap rate.</li>
     </ul></div>
   </div>
@@ -670,9 +670,9 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     <h3>Mechanical Design Member, Midnight Sun Solar Car</h3>
     <div class="when">04/25 – present · Waterloo, ON</div>
     <ul>
-      <li>Battery box mount for 5 g loads, validated with FEA to FSAE crash standards.</li>
+      <li>Battery box mount for 5 g loads, validated with FEA to FSGP structural requirements.</li>
       <li>Built 1s9p 21700 modules in PC-FR and composites; wrote the PyVISA cell test rig.</li>
-      <li>Cell-level fuses from 0.005&quot; nickel, tuned by design of experiments.</li>
+      <li>Cell-level fuses from 0.02&quot; nickel, tuned by design of experiments.</li>
       <li>Foam mold and carbon/foam-core wet layup for the MS16 seat.</li>
     </ul>
   </article>
