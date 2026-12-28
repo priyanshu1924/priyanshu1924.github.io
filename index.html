@@ -27,6 +27,23 @@
 .tcview .btn.primary:focus-visible{outline-color:var(--void)}
 .tcview-failed img{display:block;width:100%;height:auto;background:#e9edf1}
 @media (max-width:640px){.tcview-travel{order:3;flex-basis:100%}}
+
+/* rotatable CAD model (table frame) */
+.cadview-fig{margin:0;min-width:0}
+.cadview-fig figcaption{font:.66rem/1.3 var(--mono);color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:.06em}
+.cadview{border:1px solid var(--line);background:radial-gradient(ellipse at center,rgba(25,220,255,.08),transparent 70%),#0a0d13}
+.cadview>img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff}
+.cadview>img[hidden]{display:none}
+.cadview-stage{aspect-ratio:16/9;min-height:260px;width:100%;position:relative;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cadview-stage.is-drag{cursor:grabbing}
+.cadview-stage:focus-visible{outline:2px solid var(--volt);outline-offset:-2px}
+.cadview-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cadview-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px;border-top:1px solid var(--line)}
+.cadview-bar button{min-width:40px;min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--panel-solid);color:var(--text);font:500 .8rem var(--mono);cursor:pointer}
+.cadview-bar button:hover{border-color:var(--cyan);color:var(--cyan)}
+.cadview-bar button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+.cadview-bar button:focus-visible{outline:2px solid var(--volt);outline-offset:2px}
+.cadview-hint{margin-left:auto;padding-right:4px;color:var(--muted);font:.72rem var(--mono)}
 </style>
 <title>Priyanshu Sarkar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -462,17 +479,26 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
   <div class="sheet-main">
     <div>
       <h3>Dual-Arm Table Frame</h3>
-      <p class="sub">Table-mounted workcell frame for two UFACTORY 850 arms working side by side.</p>
+      <p class="sub">Table-mounted workcell frame for UFACTORY 850 arms. The version shown here, the table spine, carries one arm.</p>
       <span class="status">In development</span>
     </div>
+    <figure class="cadview-fig">
+      <div class="cadview" id="frameview"><img src="img/frame_iso.jpg" alt="Table spine: two long aluminum rails joined by four cross members, with an arm base plate in the middle, two rack plates at the back and four clamps at each end"></div>
+      <figcaption>Drag to rotate. Simplified rebuild from the build drawings: clamps are plain blocks, table cropped, arm not shown</figcaption>
+    </figure>
     <div class="figs">
+      <figure class="f-cart contain"><button type="button"><img src="img/frame_iso.jpg" alt="Labeled view of the table spine: two 80 by 40 rails, four cross members, arm base plate, two printed rack plates, two end stop plates and eight clamps"></button><figcaption>Main parts of the spine (simplified rebuild, table cropped)</figcaption></figure>
+      <figure class="f-cart contain"><button type="button"><img src="img/frame_mount.jpg" alt="Close-up of the arm base plate bolted across both rails with twelve M8 screws, between the two middle cross members"></button><figcaption>Arm mount: 10 mm plate bolted into the rail slots</figcaption></figure>
+      <figure class="f-cart contain"><button type="button"><img src="img/frame_fea.jpg" alt="Finite element result with bending drawn 300 times larger than real: the rail on the far side from the load lifts 0.17 mm and the near rail presses down 0.06 mm"></button><figcaption>FEA, worst holding pose with a 5 kg payload on a soft tabletop. Bending drawn 300×</figcaption></figure>
       <figure class="f-cart contain"><button type="button"><img src="img/frame_joint.jpg" alt="Section through a frame joint: a cross member is pulled against the inner face of an 80 by 40 rail by an M8 screw in the rail's side slot, tightened with a hex key through a small access hole"></button><figcaption>Joint detail: cross member fixed to a rail</figcaption></figure>
     </div>
     <div class="prose">
       <ul>
-        <li>Frame designed in SolidWorks around Misumi 40×40 aluminum extrusion with drilled tube members.</li>
+        <li>Two 1219&nbsp;mm rails of 80×40 T-slot extrusion and four cross members form a flat ladder, only 40&nbsp;mm tall, that runs the full depth of a 6×4&nbsp;ft table.</li>
         <li>Cross members fix to the rails through the rail's side slot, so no bolt has to pass through the rail.</li>
-        <li>Both arms mount to the frame, and the frame mounts to the table, so the arms keep a fixed, known spacing.</li>
+        <li>End plates hook over both table edges and eight ratcheting clamps hold the frame down, so nothing is drilled into the table.</li>
+        <li>The arm base plate and two 3D-printed rack plates bolt to slot nuts in the same rails, which ties the arm and the racks to one frame.</li>
+        <li>In a PyNite frame model with rigid joints, frame flex moves the arm's flange by 0.5 to 0.6&nbsp;mm in the worst pose holding 5&nbsp;kg, depending on how stiff the tabletop is.</li>
         <li>Working on a quick-release arm mount, so an arm can come off without unbolting a clamp.</li>
       </ul>
     </div>
@@ -481,8 +507,8 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     <div><span class="label">Sheet</span><div class="sheet-no">02</div></div>
     <div><span class="label">Discipline</span><div>Robotics · Fixturing</div></div>
     <div><span class="label">Key figures</span>
-      <table class="spec"><tr><td>Arms</td><td>2 × UFACTORY 850</td></tr><tr><td>Extrusion</td><td>Misumi 40×40</td></tr></table>
-      <div class="tags"><span>SolidWorks</span><span>Extrusion framing</span><span>Quick-release</span></div>
+      <table class="spec"><tr><td>Arm</td><td>UFACTORY 850</td></tr><tr><td>Rails</td><td>80×40 T-slot</td></tr><tr><td>Size</td><td>270 × 1219 mm</td></tr><tr><td>Height</td><td>40 mm</td></tr><tr><td>Hold-down</td><td>8 clamps</td></tr></table>
+      <div class="tags"><span>SolidWorks</span><span>Extrusion framing</span><span>FEA</span><span>3D printing</span></div>
     </div>
   </aside>
 </article>
@@ -995,6 +1021,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="models/toolchanger_view.js" defer></script>
+<script src="models/frame_view.js" defer></script>
 <script>
 (function(){
   const canvas=document.getElementById('scene');
