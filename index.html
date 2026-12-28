@@ -4,7 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Priyanshu Sarkar: mechanical engineering portfolio, photography and hobbies.">
-<style>html{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>html{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* tool changer 3D view */
+.tcview{border:1px solid var(--line);background:#0a0d13;min-width:0}
+.tcview:empty{display:none}
+.tcview-stage{position:relative;aspect-ratio:16/9;min-height:260px;width:100%;overflow:hidden;background:radial-gradient(ellipse at center,rgba(25,220,255,.1),transparent 70%)}
+.tcview-stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.tcview-stage.dragging canvas{cursor:grabbing}
+.tcview-stage canvas:focus-visible{outline-offset:-3px}
+.tcview-state,.tcview-hint{position:absolute;left:12px;pointer-events:none;font:500 .72rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.tcview-state{top:10px;color:var(--volt)}
+.tcview-hint{bottom:10px;color:var(--muted)}
+.tcview-legend{list-style:none;margin:0;padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px 18px;border-top:1px solid var(--line);font:.76rem var(--mono);color:var(--text)}
+.tcview-legend li{display:flex;align-items:center;gap:7px}
+.tcview-legend i{width:12px;height:12px;flex:none}
+.tcview-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:12px;border-top:1px solid var(--line)}
+.tcview-dock{min-width:122px}
+.tcview-travel{flex:1 1 200px;min-width:0;display:flex;align-items:center;gap:10px}
+.tcview-travel input{flex:1;min-width:0;height:28px;margin:0;accent-color:var(--volt);cursor:pointer}
+.tcview-travel output{font:.8rem var(--mono);color:var(--cyan);width:4.6em;text-align:right;font-variant-numeric:tabular-nums}
+.tcview .btn:focus-visible{outline-offset:-4px}
+.tcview .btn.primary:focus-visible{outline-color:var(--void)}
+.tcview-failed img{display:block;width:100%;height:auto;background:#e9edf1}
+@media (max-width:640px){.tcview-travel{order:3;flex-basis:100%}}
+</style>
 <title>Priyanshu Sarkar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -410,12 +433,15 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     </div>
     <div class="figs">
       <figure class="f-cart contain"><button type="button"><img src="img/cart.jpg" alt="Isometric CAD view of the mobile robot cart chassis: aluminum plates over a T-slot extrusion frame, two perforated equipment drawers and an arm mounting plate on top"></button><figcaption>Current chassis, drive base not shown (live 3D model at the top of the page)</figcaption></figure>
+      <figure class="f-cart contain"><button type="button"><img src="img/cart_adjust.jpg" alt="Two labeled CAD views of the cart: the arm mast in its standard centered position with a translucent second position 160 mm further back, and the top of the frame raised by 200 mm in blue, with the base mounting holes circled"></button><figcaption>What can be changed: arm position, height and base. Solid parts are the current build; the see-through parts show the options (illustration made from the CAD model, rear brace not shown on the left)</figcaption></figure>
     </div>
     <div class="prose">
       <ul>
-        <li>Third-generation chassis: a 740 × 740&nbsp;mm frame of 40-series T-slot extrusion, stiffened by flat 3&nbsp;mm 5052 aluminum plates instead of separate gussets.</li>
-        <li>Every plate is a flat laser-cut part with no bends, bolted into the T-slots, so the structure can be changed without re-welding.</li>
+        <li>Third-generation chassis: a 740 × 740&nbsp;mm frame of 40-series T-slot extrusion, stiffened by flat, laser-cut 3&nbsp;mm 5052 aluminum plates with no bends or welds.</li>
         <li>A central mast carries the UFACTORY 850 mounting plate, taking the arm's loads down into the base of the frame.</li>
+        <li><b>Arm position:</b> the mast sits at the center of the frame, and the holes for a second mast position 160&nbsp;mm further back are already in the frame; it is not in use yet and needs the rear brace refitted and a cross rail added.</li>
+        <li><b>Height:</b> the side plates are split, with bolt holes every 50&nbsp;mm, so the arm mount can go from about 605 to 805&nbsp;mm above the floor by swapping the four posts and the mast and adding small shims; the plates are reused.</li>
+        <li><b>Base:</b> the rolling base bolts through the bottom rails with four bolts at each corner, so it can be unbolted and changed without rebuilding the frame.</li>
         <li>Slide-out drawers hold the equipment, networking gear and a laptop, so everything can be reached without taking the cart apart.</li>
         <li>Checked frame stiffness and strength under arm loads with PyNite finite element models.</li>
       </ul>
@@ -425,7 +451,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     <div><span class="label">Sheet</span><div class="sheet-no">01</div></div>
     <div><span class="label">Discipline</span><div>Robotics · Structures</div></div>
     <div><span class="label">Key figures</span>
-      <table class="spec"><tr><td>Arm</td><td>UFACTORY 850</td></tr><tr><td>Battery</td><td>51.2 V · 20 Ah</td></tr><tr><td>Footprint</td><td>740 × 740 mm</td></tr><tr><td>Plates</td><td>3 mm 5052 aluminum</td></tr></table>
+      <table class="spec"><tr><td>Arm</td><td>UFACTORY 850</td></tr><tr><td>Battery</td><td>51.2 V · 20 Ah</td></tr><tr><td>Footprint</td><td>740 × 740 mm</td></tr><tr><td>Arm mount height</td><td>605 mm (up to 805 mm)</td></tr><tr><td>Plates</td><td>3 mm 5052 aluminum</td></tr></table>
       <div class="tags"><span>SolidWorks</span><span>T-slot extrusion</span><span>FEA</span><span>DFM</span></div>
     </div>
   </aside>
@@ -469,15 +495,18 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
       <p class="sub">Stepper-driven rope winch that opens the door of an Opentrons Flex liquid-handling robot automatically.</p>
     </div>
     <div class="figs">
-      <figure class="f-cart contain"><button type="button"><img src="img/winch_cad.jpg" alt="Winch assembly: stepper motor behind an aluminum angle, a two-track rope spool, a pulley stack and a printed front plate, on a ribbed printed base plate"></button><figcaption>Winch assembly on its printed base plate</figcaption></figure>
+      <figure class="f-cart contain"><button type="button"><img src="img/winch_flex.jpg" alt="Labeled CAD view of the door winch on a mock-up of an Opentrons Flex: a motor and spool at each rear corner of the top, a steel guide pulley in front of each, ropes running to pulley stands at the front edge and down to pads on the partly open clear door"></button><figcaption>Winch parts on a simplified mock-up of the Flex, laid out from build photos and shown with the latest CAD parts, including the enclosure and rope keepers as designed. Rope color and thickness are for clarity</figcaption></figure>
+      <figure class="f-cart contain"><button type="button"><img src="img/winch_detail.jpg" alt="Three labeled close-ups: geared motor, printed spool and steel guide pulley; printed pulley stand with a green two-part rope keeper; and the rope pad on the door"></button><figcaption>Close-ups along one rope, from winch to door. The steel guide pulley is a simplified stand-in for a bought part</figcaption></figure>
       <figure class="f-vid"><video controls muted loop playsinline preload="none" poster="img/flex_winch_poster.jpg" src="video/flex_winch.mp4" aria-label="Video of the winch opening and then closing the clear front door of an Opentrons Flex"></video><figcaption>Opening and closing the Flex door (2× speed, open hold cut)</figcaption></figure>
     </div>
     <div class="prose">
       <ul>
-        <li>Two-track printed spool winds two ropes that lift the door evenly; each rope can be adjusted on its own to level the door.</li>
-        <li>The spool runs on its own bearing and axle, so the rope load doesn't hang off the motor shaft.</li>
-        <li>Sized the drive from the peak torque at the start of opening, with friction allowance, and checked margin for two motor options across door heights and spool fill.</li>
-        <li>Iterated from a first OpenSCAD concept to a second design with a pulley guard, electronics enclosure and printed base plate.</li>
+        <li>Two geared stepper motors sit at the rear corners of the robot, each winding its own rope on a printed spool.</li>
+        <li>Each rope runs over a steel guide pulley and a printed pulley stand at the front edge, then down to a printed pad near the bottom of the door.</li>
+        <li>Designed a two-part rope keeper that hooks together over the pulley, so a slack rope can't climb out of the groove; it is meant to replace the tape used on the first build.</li>
+        <li>Added a limit switch on the door frame, and designed a printed holder for it and an enclosure for the ESP32 and motor drivers.</li>
+        <li>Sized the motors from the peak torque at the start of opening, with a 20% friction allowance.</li>
+        <li>An earlier design used one motor with a two-track spool on an aluminum angle; the current version has a separate winch for each rope.</li>
       </ul>
     </div>
   </div>
@@ -485,62 +514,35 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     <div><span class="label">Sheet</span><div class="sheet-no">03</div></div>
     <div><span class="label">Discipline</span><div>Lab automation · Mechanisms</div></div>
     <div><span class="label">Key figures</span>
-      <table class="spec"><tr><td>Motor options</td><td>2 (geared + NEMA 23)</td></tr><tr><td>Peak spool torque</td><td>0.4–1.4 N·m</td></tr><tr><td>Ropes</td><td>2, independently levelled</td></tr></table>
-      <div class="tags"><span>OpenSCAD</span><span>Torque sizing</span><span>3D printing</span></div>
+      <table class="spec"><tr><td>Motors</td><td>2 geared steppers</td></tr><tr><td>Gear ratio</td><td>5.18:1</td></tr><tr><td>Ropes</td><td>2, one per motor</td></tr></table>
+      <div class="tags"><span>CadQuery</span><span>Torque sizing</span><span>3D printing</span></div>
     </div>
   </aside>
 </article>
 
-<!-- 04 OT-2 winch -->
-<article class="sheet" data-cat="robotics mech" id="ot2winch">
+<!-- 04 Wheelable barrier -->
+<article class="sheet" data-cat="robotics mech" id="barrier">
   <div class="sheet-main">
     <div>
-      <h3>Opentrons OT-2 Winch</h3>
-      <p class="sub">Compact 3D-printed rope winch for an Opentrons OT-2 liquid-handling robot.</p>
+      <h3>Wheelable Safety Barrier</h3>
+      <p class="sub">Movable safety wall that rolls into place, then locks in place on its casters.</p>
     </div>
     <div class="figs">
-      <figure class="f-cart contain"><button type="button"><img src="img/ot2_winch.jpg" alt="Winch assembly: a NEMA 23 motor with an orange spool, a blue bracket with a red spring-arm tensioner and yellow roller, and a green end mount holding the line"></button><figcaption>Winch, line tensioner and end mount</figcaption></figure>
+      <figure class="f-cart contain"><button type="button"><img src="img/barrier_iso.jpg" alt="Isometric render of a movable safety wall: black T-slot aluminum frame, dark lower panel, clear upper panel, floor rails with gussets and four casters"></button><figcaption>Rev 6 assembly model</figcaption></figure>
     </div>
     <div class="prose">
       <ul>
-        <li>Printed spool mounts straight on a NEMA 23 stepper and winds a 1&nbsp;mm Dyneema line.</li>
-        <li>A pivoting tensioner arm with an hourglass roller takes up slack, so the line stays seated on the spool.</li>
-        <li>The line leaves through a flared guide slot, which stops it rubbing on a sharp edge.</li>
-        <li>The end mount grips the line with a few wraps around a post, so the knot carries little of the load.</li>
+        <li>Frame from 1.5&quot; T-slot aluminum with an HDPE lower panel and a clear polycarbonate upper panel captured in the slots.</li>
+        <li>Finished it five days after the request, for an on-site installation that same week.</li>
+        <li>Started from a teammate's first concept and worked through the CAD revisions up to rev 6 in one day, adding light-curtain mounts, floor-rail gussets and off-the-shelf brackets and casters.</li>
+        <li>Ran a tip-over and frame stress study comparing ballast options to keep the wall stable.</li>
+        <li>Designed around rail and panels already on order, chose casters that arrived the next day, and specified steel ballast already cut to length so it only needed drilling.</li>
+        <li>When a panel sheet didn't arrive where it was needed, found a plastics shop nearby and picked up material there instead of waiting for shipping.</li>
       </ul>
     </div>
   </div>
   <aside class="sheet-side">
     <div><span class="label">Sheet</span><div class="sheet-no">04</div></div>
-    <div><span class="label">Discipline</span><div>Lab automation · Mechanisms</div></div>
-    <div><span class="label">Key figures</span>
-      <table class="spec"><tr><td>Motor</td><td>NEMA 23 stepper</td></tr><tr><td>Line</td><td>1 mm Dyneema</td></tr></table>
-      <div class="tags"><span>OpenSCAD</span><span>3D printing</span><span>Mechanisms</span></div>
-    </div>
-  </aside>
-</article>
-
-<!-- 05 Wheelable barrier -->
-<article class="sheet" data-cat="robotics mech" id="barrier">
-  <div class="sheet-main">
-    <div>
-      <h3>Wheelable Safety Barrier</h3>
-      <p class="sub">Movable safety wall that rolls into place, then sits firmly on its levelling feet.</p>
-    </div>
-    <div class="figs">
-      <figure class="f-cart contain"><button type="button"><img src="img/barrier_iso.jpg" alt="Isometric render of a movable safety wall: black T-slot aluminum frame, dark lower panel, clear upper panel, floor rails with gussets and four casters"></button><figcaption>Rev 6 assembly, as built</figcaption></figure>
-    </div>
-    <div class="prose">
-      <ul>
-        <li>Frame from 1.5&quot; T-slot aluminum with an HDPE lower panel and a clear polycarbonate upper panel captured in the slots.</li>
-        <li>Levelling casters let it roll into position, then sit firmly on the floor; counterweight ballast keeps the centre of gravity low.</li>
-        <li>Ran a tip-over and frame stress study comparing ballast options.</li>
-        <li>Took it through six revisions, adding light-curtain mounts and moving to off-the-shelf brackets and casters.</li>
-      </ul>
-    </div>
-  </div>
-  <aside class="sheet-side">
-    <div><span class="label">Sheet</span><div class="sheet-no">05</div></div>
     <div><span class="label">Discipline</span><div>Structures · Safety</div></div>
     <div><span class="label">Key figures</span>
       <table class="spec"><tr><td>Size</td><td>48 × 72 in</td></tr><tr><td>Footprint depth</td><td>31.5 in</td></tr><tr><td>Revisions</td><td>6</td></tr></table>
@@ -549,13 +551,15 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
   </aside>
 </article>
 
-<!-- 06 Tool changer -->
+<!-- 05 Tool changer -->
 <article class="sheet" data-cat="robotics mech" id="toolchanger">
   <div class="sheet-main">
     <div>
       <h3>Gripper Tool Changer</h3>
       <p class="sub">Quick-change fingers for a UFACTORY robot gripper, so one arm can swap tools between tasks.</p>
+      <span class="status">Work in progress</span>
     </div>
+    <div class="tcview" id="tcview"></div>
     <div class="figs">
       <figure class="f-cart contain"><button type="button"><img src="img/tool_changer.jpg" alt="Tool changer shown docked and undocked: a blue jaw block with two guide pins and an orange tool adapter with a quick-lock in the middle"></button><figcaption>Docked (left) and undocked (right)</figcaption></figure>
     </div>
@@ -565,12 +569,12 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
         <li>Two guide pins set the position while an off-the-shelf quick-lock holds the parts together.</li>
         <li>Modelled the interface forces in PyNite, then moved the lock axis inside the seat footprint so the clamp force no longer tips the adapter.</li>
         <li>Simplified the parts for machining over five design revisions, down to two setups each.</li>
-        <li>Built and tested.</li>
+        <li>Prototype built and tested; the design is still being refined.</li>
       </ul>
     </div>
   </div>
   <aside class="sheet-side">
-    <div><span class="label">Sheet</span><div class="sheet-no">06</div></div>
+    <div><span class="label">Sheet</span><div class="sheet-no">05</div></div>
     <div><span class="label">Discipline</span><div>Robotics · End effectors</div></div>
     <div><span class="label">Key figures</span>
       <table class="spec"><tr><td>Gripper</td><td>UFACTORY G2</td></tr><tr><td>Stack height</td><td>15 mm</td></tr><tr><td>Design revision</td><td>E</td></tr></table>
@@ -579,7 +583,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
   </aside>
 </article>
 
-<!-- 07 Vacuum gripper -->
+<!-- 06 Vacuum gripper -->
 <article class="sheet" data-cat="robotics mech" id="vacgripper">
   <div class="sheet-main">
     <div>
@@ -587,19 +591,23 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
       <p class="sub">High-flow vacuum gripper that picks up microcentrifuge tubes in varied orientations.</p>
     </div>
     <div class="figs">
-      <figure class="f-cart contain"><button type="button"><img src="img/vac_gripper.jpg" alt="Vacuum supply unit: an orange housing with a hose reel on a blue stand, beside a cutaway showing the pump, valve, gauge and electronics tray"></button><figcaption>Vacuum supply unit with hose reel, and a cutaway of the housing</figcaption></figure>
+      <figure class="f-cart contain"><button type="button"><img src="img/vac_gripper_head.jpg" alt="Labeled view of the vacuum gripper parked in its printed holder, and the same gripper holding a 1.5 ml tube with its bellows vacuum cup"></button><figcaption>The gripper in its holder, and holding a tube. The holder is the real CAD part. The gripper, hose and tube are simplified models based on photos of the built unit, not to exact size.</figcaption></figure>
+      <figure class="f-cart contain"><button type="button"><img src="img/vac_gripper_unit.jpg" alt="Labeled CAD render of the vacuum supply unit: orange housing with lid and gauge window, blue stacked stand, hose reel, and an exploded view of the reel with its clock spring"></button><figcaption>Vacuum supply unit, with the hose reel exploded. The clock spring is shown as printed, before it is wound into its housing.</figcaption></figure>
+      <figure class="f-cart contain"><button type="button"><img src="img/vac_gripper_inside.jpg" alt="Labeled cutaway of the housing showing the vacuum pump, solenoid valve, vacuum gauge, ESP32 controller, two relays, electronics tray and foam space"></button><figcaption>Housing with the lid, front wall and left wall cut away. The pump, valve, gauge and electronics are simplified shapes.</figcaption></figure>
     </div>
     <div class="prose">
       <ul>
         <li>99.7% pick success over 1,000 trials across varied tube orientations.</li>
-        <li>Foam-lined printed housing packs the 12&nbsp;V pump, solenoid valve, vacuum gauge, ESP32 and relays into one unit.</li>
+        <li>A bellows vacuum cup on a long stem picks up the tube, and a printed holder locates the gripper when it is parked.</li>
+        <li>Foam-lined printed housing packs the 12&nbsp;V pump, solenoid valve, vacuum gauge, ESP32 and two relays into one unit.</li>
         <li>Spring-loaded reel with a printed clock spring takes up the vacuum hose as the arm moves.</li>
-        <li>The electronics sit on a removable tray, and the reel stand stacks from printed blocks to set its height.</li>
+        <li>The reel drum runs on two ball bearings, and a 12-position lock sets the spring preload.</li>
+        <li>The electronics lift out on a removable tray, and the reel stand stacks from printed blocks to set its height.</li>
       </ul>
     </div>
   </div>
   <aside class="sheet-side">
-    <div><span class="label">Sheet</span><div class="sheet-no">07</div></div>
+    <div><span class="label">Sheet</span><div class="sheet-no">06</div></div>
     <div><span class="label">Discipline</span><div>Robotics · End effectors</div></div>
     <div><span class="label">Key figures</span>
       <table class="spec"><tr><td>Pick success</td><td>99.7%</td></tr><tr><td>Trials</td><td>1,000</td></tr><tr><td>Supply</td><td>12 V</td></tr></table>
@@ -608,7 +616,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
   </aside>
 </article>
 
-<!-- 08 Sim wheel -->
+<!-- 07 Sim wheel -->
 <article class="sheet" data-cat="mech" id="wheel">
   <div class="sheet-main">
     <div>
@@ -641,11 +649,44 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     </div>
   </div>
   <aside class="sheet-side">
-    <div><span class="label">Sheet</span><div class="sheet-no">08</div></div>
+    <div><span class="label">Sheet</span><div class="sheet-no">07</div></div>
     <div><span class="label">Dates</span><div class="mono">05/25 – ongoing</div></div>
     <div><span class="label">Key figures</span>
       <table class="spec"><tr><td>Parts budget</td><td>&lt; $300 CAD</td></tr><tr><td>Force feedback</td><td>5–15 N·m</td></tr><tr><td>Motor power</td><td>500 W</td></tr><tr><td>Motor temp</td><td>80–120 °C</td></tr><tr><td>Grip core</td><td>3/8&quot; Al</td></tr><tr><td>Load per M5 hole</td><td>150 N</td></tr><tr><td>Ergonomic testers</td><td>20</td></tr></table>
       <div class="tags"><span>SolidWorks</span><span>GD&amp;T</span><span>Gear design</span><span>PC / ABS / resin printing</span><span>Machining</span><span>Circuit design</span></div>
+    </div>
+  </aside>
+</article>
+
+<!-- 08 F1 wheel v2 -->
+<article class="sheet" data-cat="mech robotics" id="f1wheel">
+  <div class="sheet-main">
+    <div>
+      <h3>F1 Sim Wheel, Version 2</h3>
+      <p class="sub">Redesign of the modular sim wheel around a frameless direct-drive motor, with an F1-style rim.</p>
+      <span class="status">Work in progress</span>
+    </div>
+    <div class="figs">
+      <figure class="f-cart contain"><button type="button"><img src="img/f1_wheel.jpg" alt="Labeled CAD views of the F1 sim wheel from the front and the rear: rim with two grips, button holes and paddles, in front of a round motor housing on a flat base plate"></button><figcaption>First CAD draft, front and rear. Nothing has been built yet</figcaption></figure>
+      <figure class="f-cart contain"><button type="button"><img src="img/f1_wheel_section.jpg" alt="Labeled section view through the wheelbase showing the motor stator and rotor, rotor carrier, shaft, two bearings, encoder mount, wheel hub and quick release placeholder"></button><figcaption>Section through the wheelbase. The motor and bearings are simplified, and the quick release is a placeholder shape</figcaption></figure>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><strong>Motor.</strong> A frameless motor with catalog ratings of 5.5&nbsp;N·m continuous and 16&nbsp;N·m peak, replaces the hoverboard hub motor of the first version.</li>
+        <li><strong>Direct drive.</strong> The rotor bolts to the wheel shaft through a carrier, and the shaft runs in one bearing on each side of the motor.</li>
+        <li><strong>Sensing.</strong> The encoder is planned to sit directly on the end of the shaft, so the belt and pulleys of the first version are gone.</li>
+        <li><strong>Rim.</strong> A 6&nbsp;mm core plate carries printed grips and a front shell, with places for 10 buttons, 3 rotary encoders and 2 paddles, and bolts on with a 6&nbsp;×&nbsp;70&nbsp;mm pattern.</li>
+        <li><strong>Credit.</strong> The design direction was inspired by the direct-drive wheel from DAZ Projects; all the custom parts here were drawn from scratch in FreeCAD.</li>
+        <li><strong>Next.</strong> Choose the quick release, motor controller and power supply, add the paddle switches, and check the encoder and button fits before making any parts.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="sheet-side">
+    <div><span class="label">Sheet</span><div class="sheet-no">08</div></div>
+    <div><span class="label">Discipline</span><div>Mechanical design · Sim racing</div></div>
+    <div><span class="label">Key figures</span>
+      <table class="spec"><tr><td>Status</td><td>CAD draft, not built</td></tr><tr><td>Motor, continuous</td><td>5.5 N·m (rated)</td></tr><tr><td>Motor, peak</td><td>16 N·m (rated)</td></tr><tr><td>Parts modeled</td><td>26</td></tr></table>
+      <div class="tags"><span>FreeCAD</span><span>Python</span><span>Frameless motor</span><span>Direct drive</span></div>
     </div>
   </aside>
 </article>
@@ -953,6 +994,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="models/toolchanger_view.js" defer></script>
 <script>
 (function(){
   const canvas=document.getElementById('scene');
