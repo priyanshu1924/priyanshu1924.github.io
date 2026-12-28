@@ -133,6 +133,8 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:.0
 .f-3{grid-column:span 3}
 .f-cart{grid-column:1/-1}
 .f-cart img{aspect-ratio:16/9}
+.f-vid{grid-column:1/-1}
+.f-vid video{display:block;width:100%;max-width:420px;aspect-ratio:3/4;border:1px solid var(--line);background:#0a0d13}
 .f-3d{grid-column:span 4;grid-row:span 2}
 .f-3d .slot{height:100%;min-height:300px;border:1px solid var(--line);background:radial-gradient(ellipse at center,rgba(25,220,255,.08),transparent 70%)}
 .pending{grid-column:1/-1;border:1px dashed var(--muted);display:grid;place-items:center;min-height:200px;text-align:center;padding:24px;color:var(--muted);font:.8rem var(--mono);letter-spacing:.12em;text-transform:uppercase;background:repeating-linear-gradient(45deg,transparent 0 12px,rgba(242,226,5,.05) 12px 13px)}
@@ -468,6 +470,7 @@ Sarkar"><span class="row">Priyanshu</span><span class="row">Sarkar</span></div>
     </div>
     <div class="figs">
       <figure class="f-cart contain"><button type="button"><img src="img/winch_cad.jpg" alt="Winch assembly: stepper motor behind an aluminum angle, a two-track rope spool, a pulley stack and a printed front plate, on a ribbed printed base plate"></button><figcaption>Winch assembly on its printed base plate</figcaption></figure>
+      <figure class="f-vid"><video controls muted loop playsinline preload="none" poster="img/flex_winch_poster.jpg" src="video/flex_winch.mp4" aria-label="Video of the winch opening and then closing the clear front door of an Opentrons Flex"></video><figcaption>Opening and closing the Flex door (2× speed, open hold cut)</figcaption></figure>
     </div>
     <div class="prose">
       <ul>
